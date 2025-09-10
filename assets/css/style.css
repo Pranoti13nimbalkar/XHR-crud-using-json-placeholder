@@ -4,13 +4,44 @@
     box-sizing: border-box;
 }
 body{
-    background-color:azure
+    background-color:rgb(159, 232, 211)
+}
+.card{
+    background-color: rgb(32, 124, 124);
+    color: aliceblue;
+}
+label{
+    font-size: 25px;
+}
+form .btn{
+    font-size: 25px;
+}
+.ellipsis{
+    height: inherit;
+    width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.col-md-4 .card{
+    height: 200px;
+    transition: all .5s linear;
+}
+.col-md-4 .card:hover{
+    transform: scale(.9);
+    box-shadow: 1px 1px 20px 20px rgb(87, 144, 144);
+    border: 2px solid #fff;
+    border-radius: 20px;
 }
 
-.card{
-    height: 200px;
-   transform: translateY();
-}
-.card-body{
-    overflow: auto;
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, .9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
