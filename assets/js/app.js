@@ -24,7 +24,7 @@ const templating =arr=>{
   let result = '';
   arr.forEach(post=>{
     result+= `<div class="col-md-4 mb-4">
-             <div class="card bg-dark text-white h-100" id=${post.id}>
+             <div class="card text-white h-100" id=${post.id}>
                <div class="card-header">
                  <h3 class="m-0 ellipsis"> ${post.title} </h3>
                </div>
@@ -64,9 +64,9 @@ xhr.onload= function(){
       userIdControl.value = obj.userId;
       addPostBtn.classList.add('d-none');
       updatePostBtn.classList.remove('d-none');
-
+     snackbar(`Post whose id is ${EDIT_ID} patch successfully`, 'success')
     }else{
-      cl('error')
+     snackbar('somthing went wrong while fetching post!!', 'error')
     }
     loader.classList.add('d-none')
      
@@ -108,7 +108,7 @@ xhr.onload= function(){
 
      snackbar(`Post whose id is ${UPDATED_ID} Updated successfully`, 'success')
     }else{
-      cl('error')
+     snackbar('error')
     }
     loader.classList.add('d-none')
      
@@ -138,7 +138,7 @@ const fetchPost = ()=>{
       cl(data)
      templating(data);
     }else{
-      cl('error')
+      snackbar('Somthing went wrong while getting post','error')
     }
     loader.classList.add('d-none')
   }
@@ -172,7 +172,7 @@ const onAddPost =(eve)=>{
        let col =document.createElement('div');
   col.classList = 'col-md-4 mb-4';
   col.innerHTML = `
-             <div class="card bg-dark text-white h-100" id=${res.id}>
+             <div class="card text-white h-100" id=${res.id}>
                <div class="card-header">
                  <h3 class="m-0 ellipsis"> ${post_obj.title} </h3>
                </div>
